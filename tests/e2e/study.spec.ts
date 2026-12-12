@@ -26,7 +26,9 @@ test('spaced repetition session with flip cards, undo and finish', async ({ page
 
   // Answer everything "Easy" until the session ends.
   for (let i = 0; i < 12; i++) {
-    if (await page.getByTestId('session-done').isVisible()) break
+    const done = page.getByTestId('session-done')
+    await expect(done.or(page.getByTestId('show-answer'))).toBeVisible()
+    if (await done.isVisible()) break
     await page.getByTestId('show-answer').click()
     await page.getByTestId('grade-4').click()
   }
@@ -74,8 +76,11 @@ test('set study in order, cram and multiple choice', async ({ page }) => {
   await page.getByRole('radio', { name: 'Multiple choice' }).click()
   await page.getByTestId('start-set-study').click()
   for (let i = 0; i < 20; i++) {
-    if (await page.getByTestId('session-done').isVisible()) break
-    await page.locator('[data-testid="choice-option"][data-correct="true"]').click()
+    const done = page.getByTestId('session-done')
+    const correct = page.locator('[data-testid="choice-option"][data-correct="true"]')
+    await expect(done.or(correct)).toBeVisible()
+    if (await done.isVisible()) break
+    await correct.click()
     const next = page.getByTestId('knew')
     if (await next.isVisible()) await next.click()
     else if (await page.getByTestId('grade-3').isVisible()) await page.getByTestId('grade-3').click()
