@@ -1,0 +1,139 @@
+/* Import & export screen (#/import). Mobile first: 375 px wide. */
+
+.ie .ie-paste {
+  min-height: 140px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.ie .ie-file {
+  position: relative;
+  overflow: hidden;
+  align-self: flex-start;
+}
+.ie .ie-file input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+
+.ie .ie-map-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ie .ie-map-row:last-child {
+  border-bottom: 0;
+}
+.ie .ie-map-row select {
+  width: 48%;
+  flex: 0 0 48%;
+}
+.ie .ie-map-name .title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ie .ie-sample {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ie .ie-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--primary);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.ie .ie-details input[type='text'] {
+  max-width: 260px;
+}
+
+.ie .table-wrap {
+  max-height: 70dvh;
+  overflow: auto;
+  background: var(--surface);
+}
+.ie table.ie-preview {
+  min-width: 640px;
+}
+.ie table.ie-preview th {
+  z-index: 1;
+}
+.ie table.ie-preview td {
+  vertical-align: middle;
+}
+.ie table.ie-preview input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+}
+.ie table.ie-preview .ie-cell {
+  min-height: 38px;
+  padding: 0.35rem 0.5rem;
+  min-width: 120px;
+}
+.ie table.ie-preview .ie-lang {
+  min-height: 38px;
+  padding: 0.3rem 0.35rem;
+  width: auto;
+}
+.ie table.ie-preview .ie-def {
+  max-width: 220px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: pre-line;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.ie table.ie-preview .ie-status {
+  white-space: nowrap;
+}
+.ie table.ie-preview tr.off td {
+  opacity: 0.45;
+}
+.ie table.ie-preview tr.review td {
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+}
+.ie .badge.ie-new {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: transparent;
+}
+.ie .badge.ie-exists {
+  background: color-mix(in srgb, var(--warn) 18%, var(--surface));
+  color: var(--warn);
+  border-color: transparent;
+}
+
+.ie .ie-lang-check {
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+.ie button.list-item.ie-export:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ie .ie-hint {
+  white-space: normal;
+}
+
+.ie .banner ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}

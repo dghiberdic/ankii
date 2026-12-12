@@ -1,0 +1,96 @@
+/* Ask Claude screen (owned by the Claude integration). Base .chat/.msg/.composer live in styles.css. */
+.ask-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ask-main .chat {
+  flex: 1;
+}
+.msg .md > :first-child {
+  margin-top: 0;
+}
+.msg .md > :last-child {
+  margin-bottom: 0;
+}
+.msg-about {
+  align-self: flex-end;
+  margin-top: -0.45rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--line);
+}
+.msg-actions .btn-sm {
+  min-height: 32px;
+  font-weight: 600;
+}
+.msg-actions select {
+  width: auto;
+  min-height: 32px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+}
+.msg-error {
+  margin-top: 0.5rem;
+}
+.typing::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--primary);
+  animation: ask-blink 1s steps(2, start) infinite;
+}
+@keyframes ask-blink {
+  to {
+    visibility: hidden;
+  }
+}
+.ask-focus {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.ask-chips {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.ask-chips .chip {
+  cursor: pointer;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 32px;
+}
+.ask-dock {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--bg);
+  padding-top: 0.4rem;
+  z-index: 5;
+}
+.ask-dock .composer {
+  position: static;
+  padding-top: 0;
+}
+.ask-dock .composer .btn {
+  flex: 0 0 auto;
+}
+@media (min-width: 900px) {
+  .ask-dock {
+    bottom: 8px;
+  }
+}
