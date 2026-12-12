@@ -66,12 +66,21 @@ export function Seg<T extends string>(props: {
 }
 
 export function Field(props: { label: string; children: ComponentChildren; hint?: string }) {
+  if (!props.hint)
+    return (
+      <label class="field">
+        <span>{props.label}</span>
+        {props.children}
+      </label>
+    )
   return (
-    <label class="field">
-      <span>{props.label}</span>
-      {props.children}
-      {props.hint && <small class="muted">{props.hint}</small>}
-    </label>
+    <div class="field">
+      <label class="field">
+        <span>{props.label}</span>
+        {props.children}
+      </label>
+      <small class="muted">{props.hint}</small>
+    </div>
   )
 }
 

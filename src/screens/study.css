@@ -1,0 +1,258 @@
+/* Study screen. Mobile-first; colours come from the theme variables in styles.css. */
+
+.st-main {
+  display: flex;
+  flex-direction: column;
+  /* No tab bar on the study route. */
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  min-height: calc(100dvh - 56px - env(safe-area-inset-top));
+}
+
+.st-session {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.st-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.st-progress-row .progress {
+  flex: 1;
+}
+.st-progress-row span {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
+  text-align: right;
+}
+
+.st-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.flash.st-flash {
+  flex: 1;
+  min-height: 40dvh;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+.st-flash.revealed {
+  justify-content: flex-start;
+}
+
+.st-face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.st-front {
+  align-items: center;
+  text-align: center;
+}
+.st-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.st-prompt-row {
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+.st-prompt-row .prompt {
+  min-width: 0;
+}
+
+.st-prod-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.9rem;
+}
+.st-tr {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.st-prod-prompt .st-tr:not(.first) {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.st-translations {
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.st-defs {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.st-defs.single {
+  list-style: none;
+  padding-left: 0;
+}
+.st-example {
+  font-size: 0.92rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--line);
+  margin-top: 0.25rem;
+}
+.st-example.center {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.st-chips {
+  gap: 0.35rem;
+}
+
+.st-edit {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+/* Answer controls stay at the bottom, in thumb reach. */
+.st-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0 env(safe-area-inset-bottom);
+  background: var(--bg);
+}
+
+.btn.st-big {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+
+.st-type {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.st-type input[type='text'] {
+  font-size: 1.15rem;
+  min-height: 52px;
+  text-align: center;
+}
+.st-type input.st-typed.verdict-exact {
+  border-color: var(--ok);
+}
+.st-type input.st-typed.verdict-close {
+  border-color: var(--warn);
+}
+.st-type input.st-typed.verdict-wrong {
+  border-color: var(--danger);
+}
+.st-type input[type='text'].st-typed {
+  font-weight: 600;
+}
+
+.st-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+.st-options .st-option {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 54px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.st-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.st-suggested {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.grades .btn.st-suggested small {
+  color: inherit;
+}
+
+.st-practice .btn {
+  font-size: 1.05rem;
+}
+
+.st-note {
+  margin: 0;
+}
+
+.st-keys {
+  margin: 0;
+}
+@media (hover: none), (pointer: coarse) {
+  .st-keys {
+    display: none;
+  }
+}
+
+.st-empty,
+.st-done {
+  padding-top: 1.5rem;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+}
+.st-practice-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.st-stat-1 b {
+  color: var(--danger);
+}
+.st-stat-2 b {
+  color: var(--warn);
+}
+.st-stat-3 b {
+  color: var(--ok);
+}
+.st-stat-4 b {
+  color: var(--en);
+}
+
+@media (min-width: 700px) {
+  .st-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .flash.st-flash {
+    min-height: 44dvh;
+  }
+}
+
+@media (max-width: 360px) {
+  .grades .btn {
+    font-size: 0.8rem;
+  }
+  .flash .prompt {
+    font-size: 1.8rem;
+  }
+}

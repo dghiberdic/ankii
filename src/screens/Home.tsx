@@ -3,7 +3,7 @@ import { db } from '../core/db'
 import { useLive } from '../core/hooks'
 import { findEntry, listSets, saveEntry } from '../core/repo'
 import { getSettings } from '../core/settings'
-import { LANGS, LANG_NAMES, type Lang } from '../core/types'
+import { LANGS, type Lang } from '../core/types'
 import { href, navigate } from '../router'
 import { dueSummary } from '../srs/queue'
 import { syncNow, useSyncStatus } from '../sync'
@@ -154,7 +154,7 @@ function QuickAdd({ defaultLang }: { defaultLang: Lang }) {
           label="Language"
           value={cur}
           onChange={setLang}
-          options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l].slice(0, 2).toUpperCase() }))}
+          options={LANGS.map((l) => ({ value: l, label: l.toUpperCase() }))}
         />
       </div>
       <div class="row">
