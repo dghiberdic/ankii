@@ -75,7 +75,7 @@ async function activeCards(idx: LibIndex, order: Map<string, number> | null): Pr
 /** SRS work already done today: distinct review cards answered, and new cards introduced. */
 export async function todayCounts(now = Date.now()): Promise<{ reviewed: number; newDone: number }> {
   const logs = (await db.reviews.where('reviewedAt').aboveOrEqual(startOfDay(now)).toArray())
-    .filter((l) => l.mode === 'srs')
+    .filter((l) => l.mode === 'srs' && !l.deleted)
     .sort((a, b) => a.reviewedAt - b.reviewedAt)
   const newCards = new Set<string>()
   const reviewCards = new Set<string>()
@@ -247,13 +247,14 @@ export async function recordAnswer(
   return { log, prevCard: prev, card }
 }
 
-/** Undo a recorded answer: restore the previous card row and delete the log. */
+/** Undo a recorded answer: restore the previous card row and tombstone the log. */
 export async function undoAnswer(rec: AnswerRecord): Promise<void> {
   await db.transaction('rw', [db.cards, db.reviews], async () => {
     if (rec.prevCard) {
       // Fresh updatedAt so the restored state wins last-write-wins sync.
       await db.cards.put({ ...rec.prevCard, updatedAt: Math.max(Date.now(), (rec.card?.updatedAt ?? 0) + 1) })
     }
-    await db.reviews.delete(rec.log.id)
+    // Tombstone instead of delete so sync doesn't bring the undone review back.
+    await db.reviews.put({ ...rec.log, deleted: true })
   })
 }

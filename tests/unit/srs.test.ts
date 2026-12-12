@@ -264,7 +264,9 @@ describe('sessions', () => {
     const after = (await db.cards.get(item.card.id))!
     expect(after.fsrs).toEqual(before.fsrs)
     expect(after.due).toBe(before.due)
-    expect(await db.reviews.count()).toBe(0)
+    const logs = await db.reviews.toArray()
+    expect(logs).toHaveLength(1)
+    expect(logs[0].deleted).toBe(true) // tombstoned so sync can't resurrect it
     expect(await s.undo()).toBe(false)
   })
 })

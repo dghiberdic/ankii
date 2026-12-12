@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview',
     url: 'http://localhost:4173/ankii/',
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 180_000,
     env: { BASE_PATH: '/ankii/' },
   },

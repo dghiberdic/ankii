@@ -1,0 +1,57 @@
+.sync-settings code {
+  font-size: 0.85em;
+  background: var(--surface-2);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+.sync-status {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sync-status.is-error {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+}
+.sync-status .dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  background: var(--muted);
+}
+.sync-status .dot-idle {
+  background: var(--ok);
+}
+.sync-status .dot-syncing {
+  background: var(--primary);
+}
+.sync-status .dot-error {
+  background: var(--danger);
+}
+.sync-status .dot-offline {
+  background: var(--warn);
+}
+.sync-steps summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-height: 32px;
+}
+.sync-steps ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.sync-settings .check {
+  align-items: flex-start;
+}
+.sync-settings .check input {
+  flex: none;
+  margin-top: 0.15rem;
+}

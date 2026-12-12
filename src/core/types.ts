@@ -198,6 +198,8 @@ export interface ReviewLog {
   deviceId: string
   /** Serialised ts-fsrs revlog for SRS reviews (lets us re-optimise later). */
   fsrsLog?: Record<string, unknown>
+  /** Set when the answer was undone; kept so sync doesn't resurrect it. */
+  deleted?: boolean
 }
 
 export interface SettingRow {

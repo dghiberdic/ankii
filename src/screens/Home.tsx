@@ -39,10 +39,20 @@ export function HomeScreen() {
             <button
               class="btn btn-ghost btn-sm"
               title={sync.message ?? ''}
-              onClick={() => syncNow({ reason: 'manual' }).catch((e) => toast(errorText(e), { error: true }))}
+              onClick={async () => {
+                await syncNow({ reason: 'manual' })
+                if (sync.offline) toast('Offline — will sync when you are back online')
+              }}
+              data-testid="sync-status"
             >
               <Icon name="sync" size={18} />
-              {sync.state === 'syncing' ? 'Syncing…' : sync.state === 'error' ? 'Sync error' : timeAgo(sync.lastSyncAt)}
+              {sync.state === 'syncing'
+                ? 'Syncing…'
+                : sync.offline
+                  ? 'Offline'
+                  : sync.state === 'error'
+                    ? 'Sync error'
+                    : timeAgo(sync.lastSyncAt)}
             </button>
           ) : null
         }
