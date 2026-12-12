@@ -946,10 +946,32 @@ export function parseText(text: string, opts: DraftOptions & SniffOptions): { de
   return { detected, drafts: toDrafts(detected, { ...opts, wordLang: opts.wordLang ?? detected.wordLang, mapping: opts.mapping }) }
 }
 
+/**
+ * Language of the word column when no header says so, from unmistakable cues:
+ * German articles ("der Hund", "Tisch, der") and umlauts/ß, Romanian diacritics.
+ * Needs a clear majority of the rows that show any cue; otherwise undefined.
+ */
+function guessWordLang(d: Detected): Lang | undefined {
+  const col = Math.max(0, d.mapping.indexOf('word'))
+  const votes: Record<string, number> = {}
+  for (const row of d.rows.slice(0, 200)) {
+    const v = stripHtml(row[col] ?? '')
+    const l = /[ăâîșțşţ]/i.test(v)
+      ? 'ro'
+      : /[äöüß]/i.test(v) || /^(der|die|das)\s+\p{Lu}/u.test(v) || /^\p{Lu}\p{L}*,\s*(der|die|das)\b/u.test(v)
+        ? 'de'
+        : null
+    if (l) votes[l] = (votes[l] ?? 0) + 1
+  }
+  const [best, n] = Object.entries(votes).sort((a, b) => b[1] - a[1])[0] ?? []
+  const total = Object.values(votes).reduce((a, b) => a + b, 0)
+  return best && n! * 3 >= total * 2 ? (best as Lang) : undefined
+}
+
 /** Default languages for a detection, given the user's native language. */
 export function defaultLangs(d: Detected, nativeLang: Lang): { wordLang: Lang; transLang: Lang } {
   const fallbackWord = LANGS.find((l) => l !== nativeLang) ?? 'de'
-  const wordLang = d.wordLang ?? fallbackWord
+  const wordLang = d.wordLang ?? guessWordLang(d) ?? fallbackWord
   const trCols = d.mapping.filter((f) => f.startsWith('translation_')).map((f) => f.slice(-2) as Lang)
   const transLang = trCols.find((l) => l !== wordLang) ?? (nativeLang !== wordLang ? nativeLang : LANGS.find((l) => l !== wordLang)!)
   return { wordLang, transLang }

@@ -30,7 +30,8 @@ function screenFor(route: Route) {
       return <AskScreen route={route} />
     case 'import':
     case 'export':
-      return <ImportExportScreen route={route} />
+      // Keyed by tab so #/import?tab=export opens Export even when Import is already showing.
+      return <ImportExportScreen route={route} key={a === 'export' || route.query.get('tab') === 'export' ? 'export' : 'import'} />
     case 'settings':
       return <SettingsScreen />
     default:

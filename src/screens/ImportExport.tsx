@@ -40,7 +40,7 @@ import './importexport.css'
 type Tab = 'import' | 'export'
 
 export function ImportExportScreen({ route }: { route: Route }) {
-  const [tab, setTab] = useState<Tab>(route.query.get('tab') === 'export' ? 'export' : 'import')
+  const [tab, setTab] = useState<Tab>(route.parts[0] === 'export' || route.query.get('tab') === 'export' ? 'export' : 'import')
   const [pendingBackup, setPendingBackup] = useState<{ name: string; backup: Backup } | null>(null)
 
   return (

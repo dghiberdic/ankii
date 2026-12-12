@@ -678,6 +678,8 @@ a.chip {
   padding: 0.7rem 0.9rem;
   border-radius: 14px;
   max-width: 100%;
+  /* Long compounds (Donaudampfschifffahrt…) and URLs must not widen the page on phones. */
+  overflow-wrap: anywhere;
 }
 .msg.user {
   background: var(--primary-soft);

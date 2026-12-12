@@ -1,5 +1,5 @@
 // Claude section of the Settings screen: device-local API key, model, effort, system prompt.
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { EFFORTS, MODELS, getApiKey, saveApiKey, testApiKey, toClaudeError, type Effort } from '../../claude/client'
 import { useLive } from '../../core/hooks'
 import { DEFAULT_SYSTEM_PROMPT, getSettings, setSetting } from '../../core/settings'
@@ -15,8 +15,14 @@ export function ClaudeSettings() {
   const [test, setTest] = useState<TestState>({ status: 'idle' })
   const [prompt, setPrompt] = useState<string | null>(null)
 
+  // Mirror the stored key into the field, but never over what the user is typing
+  // (the stored value can arrive after they started pasting a key).
+  const lastStored = useRef('')
   useEffect(() => {
-    if (storedKey !== undefined) setKey(storedKey)
+    if (storedKey === undefined) return
+    const prev = lastStored.current
+    lastStored.current = storedKey
+    setKey((cur) => (cur === prev ? storedKey : cur))
   }, [storedKey])
   useEffect(() => {
     if (s && prompt === null) setPrompt(s.systemPrompt)
@@ -73,6 +79,7 @@ export function ClaudeSettings() {
             autocapitalize="off"
             spellcheck={false}
             data-testid="claude-key"
+            aria-label="API key"
             onInput={(e) => {
               setKey((e.target as HTMLInputElement).value)
               setTest({ status: 'idle' })

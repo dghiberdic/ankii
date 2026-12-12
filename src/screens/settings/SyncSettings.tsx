@@ -40,8 +40,9 @@ export function SyncSettings() {
 
   useEffect(() => {
     if (stored && !loaded) {
-      setOwner(stored.owner)
-      setRepo(stored.repo)
+      // Keep anything typed before the stored config arrived.
+      setOwner((o) => o || stored.owner)
+      setRepo((r) => r || stored.repo)
       setLoaded(true)
     }
   }, [stored, loaded])
